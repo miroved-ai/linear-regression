@@ -184,11 +184,12 @@ def main(seed: int = 0, learning_rate: float = 0.05, number_of_epochs: int = 100
 
         loss = update(model, learning_rate, X, y)
 
-        logger.info("Epoch", epoch, "||", "Training loss:", loss)
+        if epoch % 100 == 0 or epoch == 1:
+            logger.info(f"Epoch {epoch} || Training loss: {loss}")
 
     final_loss = update(model, learning_rate, X, y, only_loss=True)
 
-    logger.info("Final Training Loss:", final_loss)
+    logger.info(f"Final Training Loss: {final_loss}")
 
     numpy.savez_compressed(MODEL_WEIGHTS_PATH, **model)  # type: ignore
 

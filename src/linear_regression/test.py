@@ -37,7 +37,7 @@ def main():
 
     test_loss = update(model, 0, X, y, only_loss=True)
 
-    logger.info("Test loss:", test_loss)
+    logger.info(f"Test loss: {test_loss}")
 
 
 if __name__ == "__main__":
