@@ -6,11 +6,14 @@ DATA_URL = "https://www.kaggle.com/api/v1/datasets/download/nikhil7280/student-p
 
 WORKSPACE_DIRECTORY_PATH = os.path.join(os.path.dirname(__file__), "..", "..")
 
-DATA_DIRECTORY_PATH = os.path.join(WORKSPACE_DIRECTORY_PATH, ".data") 
+DATA_DIRECTORY_PATH = os.path.join(WORKSPACE_DIRECTORY_PATH, ".data")
 
-DATA_DESTINATION_PATH = os.path.join(DATA_DIRECTORY_PATH, "student-performance-multiple-linear-regression.zip")
+DATA_DESTINATION_PATH = os.path.join(
+    DATA_DIRECTORY_PATH, "student-performance-multiple-linear-regression.zip"
+)
 
 DATA_FILE_PATH = os.path.join(DATA_DIRECTORY_PATH, "Student_Performance.csv")
+
 
 def download():
 
@@ -21,12 +24,14 @@ def download():
 
     request.urlretrieve(DATA_URL, DATA_DESTINATION_PATH)
 
+
 def extract():
 
     assert os.path.exists(DATA_DESTINATION_PATH)
-    
-    with zipfile.ZipFile(DATA_DESTINATION_PATH, 'r') as file:
+
+    with zipfile.ZipFile(DATA_DESTINATION_PATH, "r") as file:
         file.extractall(DATA_DIRECTORY_PATH)
+
 
 if __name__ == "__main__":
     download()

@@ -154,19 +154,19 @@ def update(
     return loss
 
 
-def main():
+def main(seed: int = 0, learning_rate: float = 0.05, number_of_epochs: int = 1000):
 
     training_data = pandas.read_csv(TRAINING_DATA_PATH)
 
     categories = get_categories(training_data, CATEGORICAL_FEATURES)
 
-    numpy.savez_compressed(CATEGORIES_PATH, **categories) # type: ignore
+    numpy.savez_compressed(CATEGORIES_PATH, **categories)  # type: ignore
 
     apply_categories(training_data, categories)
 
     scaler = get_scaler(training_data, CONTINUOUS_FEATURES)
 
-    numpy.savez_compressed(SCALER_PATH, **scaler) # type: ignore
+    numpy.savez_compressed(SCALER_PATH, **scaler)  # type: ignore
 
     apply_scaler(training_data, scaler)
 
@@ -174,14 +174,10 @@ def main():
 
     y = training_data[TARGET_FEATURE].to_numpy(dtype=float)
 
-    seed = 0
-
     generator = np_random.default_rng(seed=seed)
     model = init_model(X.shape[1], generator)
 
-    learning_rate = 0.05
-
-    for epoch in range(1, 1001):
+    for epoch in range(1, number_of_epochs + 1):
 
         loss = update(model, learning_rate, X, y)
 

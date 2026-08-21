@@ -8,10 +8,10 @@ TRAINING_DATA_PATH = os.path.join(DATA_DIRECTORY_PATH, "train.csv")
 
 TESTING_DATA_PATH = os.path.join(DATA_DIRECTORY_PATH, "test.csv")
 
-def main():
 
-    random_state = 0
-    train_fraction: float = 0.7
+def main(seed: int = 0, train_fraction: float = 0.7):
+
+    random_state = seed
 
     data = pandas.read_csv(DATA_FILE_PATH)
 
