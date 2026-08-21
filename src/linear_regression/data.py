@@ -1,0 +1,36 @@
+import pandas
+
+import os
+
+from .download import DATA_FILE_PATH, DATA_DIRECTORY_PATH
+
+TRAINING_DATA_PATH = os.path.join(DATA_DIRECTORY_PATH, "train.csv")
+
+TESTING_DATA_PATH = os.path.join(DATA_DIRECTORY_PATH, "test.csv")
+
+def main():
+
+    random_state = 0
+    train_fraction: float = 0.7
+
+    data = pandas.read_csv(DATA_FILE_PATH)
+
+    data = data.sample(frac=1, random_state=random_state)
+
+    count = len(data)
+
+    train_split = int(count * train_fraction)
+
+    training_data = data.iloc[:train_split]
+
+    testing_data = data.iloc[train_split:]
+
+    os.makedirs(DATA_DIRECTORY_PATH, exist_ok=True)
+
+    training_data.to_csv(TRAINING_DATA_PATH, index=False)
+
+    testing_data.to_csv(TESTING_DATA_PATH, index=False)
+
+
+if __name__ == "__main__":
+    main()
