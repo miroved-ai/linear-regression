@@ -1,6 +1,8 @@
 import numpy
 import pandas
 
+import logging
+
 from .data import TESTING_DATA_PATH
 from .model import (
     SCALER_PATH,
@@ -12,6 +14,8 @@ from .model import (
     update,
     TARGET_FEATURE,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def main():
@@ -33,7 +37,7 @@ def main():
 
     test_loss = update(model, 0, X, y, only_loss=True)
 
-    print("Test loss:", test_loss)
+    logger.info("Test loss:", test_loss)
 
 
 if __name__ == "__main__":

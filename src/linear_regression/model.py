@@ -3,6 +3,7 @@ import pandas
 import numpy.random as np_random
 
 import os
+import logging
 from typing import TypedDict
 
 from .data import TRAINING_DATA_PATH, DATA_DIRECTORY_PATH
@@ -23,6 +24,8 @@ CONTINUOUS_FEATURES: list[str] = [
 ]
 
 TARGET_FEATURE: str = "Performance Index"
+
+logger = logging.getLogger(__name__)
 
 
 def table_analysis(df: pandas.DataFrame) -> None:
@@ -181,11 +184,11 @@ def main(seed: int = 0, learning_rate: float = 0.05, number_of_epochs: int = 100
 
         loss = update(model, learning_rate, X, y)
 
-        print("Epoch", epoch, "||", "Training loss:", loss)
+        logger.info("Epoch", epoch, "||", "Training loss:", loss)
 
     final_loss = update(model, learning_rate, X, y, only_loss=True)
 
-    print("Final Training Loss:", final_loss)
+    logger.info("Final Training Loss:", final_loss)
 
     numpy.savez_compressed(MODEL_WEIGHTS_PATH, **model)  # type: ignore
 
